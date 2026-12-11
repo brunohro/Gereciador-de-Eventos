@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h1>Confirmar Exclusão</h1>
+    <p>Deseja realmente apagar o evento: <strong> {{ event.title }}</strong></p>
+<form action="">
+    {% csrf_token %}
+    <button type="submit ">Apagar</button>
+</form>
+    <a href="{ url 'evento:index' }"> Cancelar </a>
+{% endblock %}

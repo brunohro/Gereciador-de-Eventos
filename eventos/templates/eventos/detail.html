@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div>
+    <h1>{{ event.title }} </h1>
+    <p>Data: {{event.date }}</p>
+    <p>Capacidade: {{ event.capacity }}</p>
+
+    {% if event.is_online %}
+        <p>Eventos Online</p>
+        <p>Link: {{event.link }}</p>
+    {% endif %}
+
+    {% if event.banner %}
+    <img src="{{ event.banner.url }}" width="400" alt="{{event.title}}">
+    {% endif %}
+</div>
+
+{% endblock %}

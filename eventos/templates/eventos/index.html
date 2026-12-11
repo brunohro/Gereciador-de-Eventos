@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h1>Lista de Eventos </h1>
+
+<a href="{% url 'eventos:create' %}"> Cadastrar Novo Evento </a>
+
+{% for event in events %}
+<div>
+    <h2>{{ event.title }}</h2>
+
+    <p>Data: {{event.date }}</p>
+    <p>Capacidade: {{ event.capacity }}</p>
+
+    <a href="{% url 'eventos:detail' event.pk %}">Ver detalhes</a>
+</div>
+{% endfor %}
+{% endblock %}
