@@ -15,6 +15,23 @@
     {% if event.banner %}
     <img src="{{ event.banner.url }}" width="400" alt="{{event.title}}">
     {% endif %}
+
+    <h2>Ingressos disponíveis </h2>
+
+    {% for ticket in event.tickets.all %}
+        <div>
+            <h3>
+                {{ ticket.name }}
+            </h3>
+            <p>
+                Preço: R$ {{ ticket.price }}
+            </p>
+        </div>
+    {% empty %}
+
+        <p>Nenhum ingresso encontrado </p>
+
+    {% endfor %}
 </div>
 
 {% endblock %}

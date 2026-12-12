@@ -11,6 +11,46 @@
 
     {{ form.as_p }}
 
+    <h2>
+        Ingressos
+    </h2>
+
+    {{ formset.management_form }}
+
+    {{ ticket_form.non_field_errors }}
+
+    {% for ticket_form in formset %}
+        <div>
+            <h3>
+                Ingresso {{ forloop.counter }}
+            </h3>
+
+            {{ ticket_form.id }}
+            {{ tickert_form.non_field_errors }}
+
+                <p>
+                    {{ ticket_form.name.label_tag }}
+                    {{ ticket_form.name }}
+                    {{ ticket_form.name.errors }}
+                </p>
+
+                <p>
+                    {{ ticket_form.price.label_tag }}
+                    {{ ticket_form.price }}
+                    {{ ticket_form.price.errors }}
+                </p>
+
+                    {% if ticket_form.instance.pk %}
+                    <p>
+                        {{ ticket_form.DELETE }}
+                        {{ ticket_form.DELETE.label_tag }}
+                    </p>
+                {% endif %}
+
+        </div>
+    {% endfor%}
     <button type="submit"> Salvar </button>
 </form>
+
+<a href="{% url 'eventos:index' %}">Voltar</a>
 {% endblock %}

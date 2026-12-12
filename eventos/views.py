@@ -1,8 +1,11 @@
 from django.shortcuts import render
 from .models import Event
-from .forms import EventModelForm
+from .forms import EventModelForm, TicketFormSet
 from django.utils import timezone
 from django.urls import reverse_lazy
+
+from django.db import transaction
+from django.http import HttpResponseRedirect
 
 from django.views.generic import (
     ListView,
@@ -11,6 +14,52 @@ from django.views.generic import (
     UpdateView,
     DeleteView
 )
+
+class TicketFormSetMixin:
+    def get_formset(self):
+        if self.request.method == 'POST':
+            return TicketFormSet(
+                self.request.POST,
+                instance=self.object
+            )
+
+        return TicketFormSet(
+            instance=self.object
+        )
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+
+        context['formset'] = kwargs.get(
+            'formset',
+            self.get_formset()
+        )
+
+        return context
+
+    def form_valid(self, form):
+        formset = self.get_formset()
+
+        if formset.is_valid():
+            with transaction.atomic():
+
+                form.instance.author = self.request.user
+
+                self.object = form.save()
+
+                formset.instance = self.object
+                formset.save()
+
+            return HttpResponseRedirect(
+                self.get_success_url()
+            )
+
+        return self.render_to_response(
+            self.get_context_data(
+                form=form,
+                formset=formset
+            )
+        )
 
 class EventListView(ListView):
     model = Event
@@ -28,7 +77,7 @@ class EventDetailView(DetailView):
     template_name = 'eventos/detail.html'
     context_object_name = 'event'
 
-class EventCreateView(CreateView):
+class EventCreateView(TicketFormSetMixin, CreateView):
     model = Event
     form_class = EventModelForm
     template_name = 'eventos/forms.html'
@@ -39,7 +88,7 @@ class EventCreateView(CreateView):
             kwargs={'pk': self.object.pk}
         )
 
-class EventUpdateView(UpdateView):
+class EventUpdateView(UpdateView, TicketFormSetMixin):
     model = Event
     form_class = EventModelForm
     template_name = 'eventos/forms.html'

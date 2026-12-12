@@ -20,3 +20,11 @@ class Event(models.Model):
         null=True,
         validators=[validar_tamanho_arquivo, FileExtensionValidator(['jpg', 'jpegs', 'png'])]
         )
+
+class Ticket(models.Model):
+    event = models.ForeignKey(Event, on_delete=models.CASCADE, related_name='tickets')
+    name = models.CharField(max_length=50)
+    price = models.DecimalField(max_digits=8, decimal_places=2, validators=[MinValueValidator(0)])
+
+    def __str__(self):
+        return self.name

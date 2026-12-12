@@ -1,5 +1,6 @@
 from django import forms
-from .models import Event
+from .models import Event, Ticket
+from django.forms import inlineformset_factory
 
 
 class EventModelForm(forms.ModelForm):
@@ -24,5 +25,16 @@ class EventModelForm(forms.ModelForm):
             self.add_error('link', 'Eventos online precisam de um link')
 
         return self.cleaned_data
+
+
+TicketFormSet = inlineformset_factory(
+    Event,
+    Ticket,
+    fields=['name', 'price'],
+    extra=1,
+    min_num = 1,
+    validate_min=True,
+    can_delete=True
+)
 
 
