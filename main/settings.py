@@ -27,6 +27,7 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'eventos',
+    'users',
 ]
 
 MIDDLEWARE = [
@@ -120,3 +121,7 @@ STATIC_URL = '/static/' #definir o caminho estático para trabalhar nas urls
 
 MEDIA_URL = '/media/' # necessário para trabalhar com arquivos de mídia 
 MEDIA_ROOT = '/media/'
+
+LOGIN_URL = 'users:login'
+LOGIN_REDIRECT_URL = 'eventos:index'
+LOGOUT_REDIRECT_URL = 'eventos:index'
